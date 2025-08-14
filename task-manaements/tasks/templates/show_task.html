@@ -1,0 +1,105 @@
+{% comment %} {% load static %} {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard project</title>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/style.css' %}"> {% endcomment %}
+
+
+</head>   
+<body>
+    <div>
+        {% comment %} {{tasks}} {% endcomment %}
+
+        <ul>
+            {% for task in tasks %}
+                {% comment %} <li>{{tasks}}</li> {% endcomment %}
+                <li>{{task.status}}</li>
+            {% endfor %}
+        </ul>
+    </div>   
+
+    <div>
+        {% comment %} {{tasks}} {% endcomment %}
+
+        <ul>
+            {% for task in tasks %}
+            
+                <li>
+                    {% comment %} <p>{{task.task}}</p>
+                    <span>{{task.priority}}</span> {% endcomment %}
+                    
+                    {% comment %} <p>{{task.title}}</p>
+                    <span>{{task.status}}</span> {% endcomment %}
+                    
+                    {% comment %} <p>{{task.title}}</p>
+                    <span>{{task.details.priority}}</span> {% endcomment %}
+                    
+                    {% comment %} <p>{{task.task.title}}</p>
+                    <span>{{task.priority}}</span> {% endcomment %}
+
+                    <p>{{task.title}}</p>
+                    <span>{{task.project.name}}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>  
+
+    {% comment %} <div>
+        <ul>
+            {% for project in tasks %}
+                <li>
+                    <p>{{project.name}}</p>
+
+                    {% for task in project.task_set.all %}
+                        <p>{{task.title}}</p>
+                    {% endfor %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>   {% endcomment %}
+
+{% comment %} 
+    <div>
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    <p>{{task.title}}</p>
+
+                    {% for emp in task.assigned_to.all %}
+                        <p>{{emp.name}}</p>
+                    {% endfor %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>  {% endcomment %}
+
+
+    <div>
+        {% comment %} <p>{{task_count}}</p> {% endcomment %}
+        {% comment %} <p>{{task_count.num_task}}</p> {% endcomment %}
+        <p>{{task_count}}</p>
+    </div>
+
+    
+    <div>
+        <ol>
+            {% for project in projects %}
+                <li>
+                    <p>{{project.name}}</p>
+                    <p>{{project.num_task}}</p>
+
+            {% endfor %}
+        </ol>
+    </div>
+
+     {% comment %} <div>
+        {{task3}}
+    </div>
+    <div>
+        {{first_task}}
+    </div> {% endcomment %}
+</body>
+</html>
